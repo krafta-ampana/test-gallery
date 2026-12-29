@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Photobooth Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-soft: #f3efe8;
+      --ink: #1f1d1a;
+      --ink-muted: #6e675f;
+      --gold: #b08d57;
+      --gold-dark: #8f6f3e;
+      --gold-soft: rgba(176, 141, 87, 0.12);
+      --border: #e8e2d8;
+      --shadow-sm: 0 4px 20px rgba(31, 29, 26, 0.04);
+      --shadow-md: 0 14px 36px rgba(31, 29, 26, 0.08);
+      --radius: 14px;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 15% 0%, rgba(176, 141, 87, 0.07) 0px, transparent 45%),
+        radial-gradient(at 85% 10%, rgba(176, 141, 87, 0.05) 0px, transparent 40%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==================== HEADER / HERO ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 248, 245, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .brand-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 52px 24px 36px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(250, 248, 245, 0) 100%);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      border: 1px solid rgba(176, 141, 87, 0.25);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.3rem, 5.5vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--gold-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .hero-message {
+      max-width: 600px;
+      margin: 0 auto 22px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 0 auto;
+      max-width: 240px;
+      color: var(--gold);
+    }
+
+    .hero-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ==================== TOOLBAR ==================== */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 24px 0 10px;
+    }
+
+    .gallery-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    input[type="text"],
+    input[type="search"],
+    select {
+      font-family: var(--font-sans);
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input {
+      padding-left: 36px;
+      width: 215px;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-dark);
+      background: #fff;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+      color: #fff;
+    }
+
+    /* Albums / Subfolder Pills */
+    .albums-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 0 4px;
+    }
+
+    .album-pill {
+      font-family: var(--font-sans);
+      background: var(--surface);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .album-pill:hover {
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    .album-pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Error Banner */
+    .error-banner {
+      margin: 24px auto;
+      max-width: 640px;
+      color: #991b1b;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    /* ==================== GALLERY BODY ==================== */
+    main {
+      flex: 1;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 22px;
+      align-items: start;
+      padding: 18px 0 64px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 10px 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(176, 141, 87, 0.45);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      cursor: zoom-in;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .thumb-wrap img {
+      transform: scale(1.025);
+    }
+
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(20, 18, 15, 0.32) 100%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 10px;
+      pointer-events: none;
+    }
+
+    .card:hover .thumb-overlay {
+      opacity: 1;
+    }
+
+    .zoom-hint {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(20, 18, 15, 0.65);
+      backdrop-filter: blur(4px);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 4px 2px;
+    }
+
+    .card-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-sub {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .download-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-size: 0.77rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .download-btn:hover {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* Skeleton */
+    .skeleton {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, #efeae2 25%, #f7f4ee 50%, #efeae2 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border: 1px solid var(--border);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 64px 20px;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ==================== LIGHTBOX ==================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(18, 16, 14, 0.95);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      color: #f8f6f2;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .lb-info {
+      min-width: 0;
+    }
+
+    .lb-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lb-sub {
+      font-size: 0.79rem;
+      color: #b8b0a6;
+    }
+
+    .lb-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lb-close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .lb-close-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .lb-stage {
+      position: relative;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: calc(100vh - 108px);
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      user-select: none;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(20, 18, 16, 0.72);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .lb-nav:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+
+    /* ==================== FOOTER STUDIO ==================== */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 40px 0 32px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      margin-bottom: 4px;
+    }
+
+    .footer-tagline {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(176, 141, 87, 0.24);
+      transition: all 0.2s;
+    }
+
+    .footer-link:hover {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 36px 16px 28px; }
+      .search-box input { width: 155px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .card { padding: 7px 7px 10px; border-radius: 11px; }
+      .card-footer { flex-direction: column; align-items: stretch; gap: 8px; }
+      .download-btn { justify-content: center; }
+      .lb-nav { width: 38px; height: 38px; }
+      .lb-top { padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <nav class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="topbar-brand">
+        <span class="brand-monogram" id="brandMonogram">W</span>
+        <span class="brand-label" id="topbarStudioName">Wedding Photobooth</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="btn" id="refreshBtn" type="button" title="Muat ulang foto terbaru">
+          ↻ Perbarui
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Wedding Header / Hero -->
+  <header id="top" class="hero">
+    <div class="container">
+      <div class="hero-badge">✦ Wedding Photobooth Gallery ✦</div>
+      <h1 id="galleryTitle">Wedding Moments</h1>
+      <p id="gallerySubtitle" class="hero-subtitle"></p>
+      <p id="galleryMessage" class="hero-message"></p>
+      <div class="hero-divider" aria-hidden="true">
+        <span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Body: Gallery -->
+  <main class="container">
+    <div class="toolbar">
+      <div class="gallery-meta">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="galleryStats">Memuat galeri...</span>
+      </div>
+
+      <div class="controls">
+        <div class="search-box">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Cari foto..." />
+        </div>
+
+        <select id="sortSelect" aria-label="Urutkan foto">
+          <option value="date-desc" selected>Foto Terbaru</option>
+          <option value="date-asc">Foto Terlama</option>
+          <option value="name-asc">Nama A → Z</option>
+          <option value="name-desc">Nama Z → A</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="albumsBar" class="albums-bar" hidden></div>
+    <div id="errorBanner" class="error-banner" hidden></div>
+    <div id="galleryGrid" class="gallery-grid"></div>
+    <div id="emptyState" class="empty-state" hidden>
+      Belum ada foto yang ditemukan.
+    </div>
+  </main>
+
+  <!-- Footer Studio -->
+  <footer class="footer">
+    <div class="container">
+      <div id="footerStudioName" class="footer-brand">Studio Photobooth</div>
+      <p id="footerTagline" class="footer-tagline"></p>
+      <div id="footerLinks" class="footer-links"></div>
+      <p id="footerCopy" class="footer-copy"></p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Preview -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+    <div class="lb-top">
+      <div class="lb-info">
+        <div id="lbTitle" class="lb-title">Foto</div>
+        <div id="lbSub" class="lb-sub"></div>
+      </div>
+      <div class="lb-actions">
+        <a id="lbDownload" class="btn btn-gold" href="#" rel="noopener">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download Foto
+        </a>
+        <button id="lbClose" class="btn lb-close-btn" type="button" aria-label="Tutup">✕ Tutup</button>
+      </div>
+    </div>
+    <div id="lbStage" class="lb-stage">
+      <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Sebelumnya">‹</button>
+      <img id="lbImage" src="" alt="" referrerpolicy="no-referrer" />
+      <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="Berikutnya">›</button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI TEMPLATE WEDDING PHOTOBOOTH (EDIT BAGIAN INI)
+     * =========================================================================
+     */
+    const CONFIG = {
+      // 1. Informasi Acara Wedding (Header)
+      EVENT_TITLE: "The Wedding Gallery", // Contoh: "Raka & Nadia" (kosongkan "" jika ingin otomatis pakai nama folder Drive)
+      EVENT_SUBTITLE: "Wedding Photobooth Memories", // Contoh: "29 Desember 2026 • Ballroom Jakarta"
+      EVENT_MESSAGE: "Terima kasih telah hadir dan merayakan hari bahagia bersama kami. Klik foto untuk memperbesar atau tekan tombol Unduh untuk menyimpan foto asli.",
+
+      // 2. Identitas Studio Anda (Footer & Topbar)
+      STUDIO_NAME: "KRAFTA Ampana", // <-- Ganti dengan nama studio Anda
+      STUDIO_TAGLINE: "Wedding Photobooth & Instant Print Experience",
+      STUDIO_INSTAGRAM: "", // Contoh: "@luminaphotobooth" (kosongkan jika tidak ingin tampil)
+      STUDIO_WHATSAPP: "",  // Contoh: "https://wa.me/6281234567890" (kosongkan jika tidak ingin tampil)
+      STUDIO_WEBSITE: "",   // Contoh: "https://luminastudio.id" (kosongkan jika tidak ingin tampil)
+
+      // 3. Google Drive Settings
+      FOLDER_ID: "1wxYywRjZd_ujZo5ZOpnI5W_rMNfNlSox",
+      API_KEY: "AIzaSyCSDsaqzn87ZF-mxpzJdbYf4HXkUNgVpaA",
+      THUMB_WIDTH: 680,
+      LIGHTBOX_WIDTH: 2048,
+      STATIC_FILES: []
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialFolderId = urlParams.get("folder") || CONFIG.FOLDER_ID;
+
+    const state = {
+      rootFolderId: initialFolderId,
+      currentFolderId: initialFolderId,
+      apiKey: CONFIG.API_KEY,
+      albums: [],
+      allFiles: [],
+      filteredFiles: [],
+      activeIndex: -1
+    };
+
+    const el = {
+      monogram: document.getElementById("brandMonogram"),
+      topbarStudio: document.getElementById("topbarStudioName"),
+      title: document.getElementById("galleryTitle"),
+      subtitle: document.getElementById("gallerySubtitle"),
+      message: document.getElementById("galleryMessage"),
+      stats: document.getElementById("galleryStats"),
+      search: document.getElementById("searchInput"),
+      sort: document.getElementById("sortSelect"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      albumsBar: document.getElementById("albumsBar"),
+      errorBanner: document.getElementById("errorBanner"),
+      grid: document.getElementById("galleryGrid"),
+      empty: document.getElementById("emptyState"),
+      footerStudio: document.getElementById("footerStudioName"),
+      footerTagline: document.getElementById("footerTagline"),
+      footerLinks: document.getElementById("footerLinks"),
+      footerCopy: document.getElementById("footerCopy"),
+      lightbox: document.getElementById("lightbox"),
+      lbStage: document.getElementById("lbStage"),
+      lbTitle: document.getElementById("lbTitle"),
+      lbSub: document.getElementById("lbSub"),
+      lbImage: document.getElementById("lbImage"),
+      lbDownload: document.getElementById("lbDownload"),
+      lbClose: document.getElementById("lbClose"),
+      lbPrev: document.getElementById("lbPrev"),
+      lbNext: document.getElementById("lbNext")
+    };
+
+    function applyBranding() {
+      const studio = (CONFIG.STUDIO_NAME || "Photobooth Studio").trim();
+      el.monogram.textContent = studio.charAt(0).toUpperCase();
+      el.topbarStudio.textContent = studio;
+
+      el.title.textContent = CONFIG.EVENT_TITLE || "Wedding Photo Gallery";
+      el.subtitle.textContent = CONFIG.EVENT_SUBTITLE || "";
+      el.subtitle.hidden = !CONFIG.EVENT_SUBTITLE;
+      el.message.textContent = CONFIG.EVENT_MESSAGE || "";
+      el.message.hidden = !CONFIG.EVENT_MESSAGE;
+
+      el.footerStudio.textContent = studio;
+      el.footerTagline.textContent = CONFIG.STUDIO_TAGLINE || "";
+      el.footerTagline.hidden = !CONFIG.STUDIO_TAGLINE;
+
+      const links = [];
+      if (CONFIG.STUDIO_INSTAGRAM) {
+        const handle = CONFIG.STUDIO_INSTAGRAM.replace(/^@/, "");
+        links.push(`<a class="footer-link" href="https://instagram.com/${encodeURIComponent(handle)}" target="_blank" rel="noopener">Instagram ${escapeHtml(CONFIG.STUDIO_INSTAGRAM)}</a>`);
+      }
+      if (CONFIG.STUDIO_WHATSAPP) {
+        links.push(`<a class="footer-link" href="${escapeHtml(CONFIG.STUDIO_WHATSAPP)}" target="_blank" rel="noopener">WhatsApp Studio</a>`);
+      }
+      if (CONFIG.STUDIO_WEBSITE) {
+        links.push(`<a class="footer-link" href="${escapeHtml(CONFIG.STUDIO_WEBSITE)}" target="_blank" rel="noopener">Website</a>`);
+      }
+      el.footerLinks.innerHTML = links.join("");
+      el.footerLinks.hidden = links.length === 0;
+
+      const year = new Date().getFullYear();
+      el.footerCopy.textContent = `© ${year} ${studio}. All rights reserved.`;
+    }
+
+    function getThumbUrl(fileId, width = CONFIG.THUMB_WIDTH) {
+      return `https://lh3.googleusercontent.com/d/${encodeURIComponent(fileId)}=w${width}`;
+    }
+
+    function getFallbackThumbUrl(fileId, width = CONFIG.THUMB_WIDTH) {
+      return `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w${width}`;
+    }
+
+    function getDownloadUrl(fileId) {
+      return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}`;
+    }
+
+    function formatBytes(bytes) {
+      const n = Number(bytes);
+      if (!n || Number.isNaN(n)) return "";
+      const units = ["B", "KB", "MB", "GB"];
+      const i = Math.min(Math.floor(Math.log(n) / Math.log(1024)), units.length - 1);
+      return `${(n / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
+    }
+
+    function formatTime(isoString) {
+      if (!isoString) return "";
+      const d = new Date(isoString);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function formatDimensions(meta) {
+      if (!meta || !meta.width || !meta.height) return "";
+      return `${meta.width} × ${meta.height}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showSkeletons(count = 8) {
+      el.grid.innerHTML = Array.from({ length: count }, () => '<div class="skeleton"></div>').join("");
+      el.empty.hidden = true;
+    }
+
+    function showError(message) {
+      el.errorBanner.textContent = message;
+      el.errorBanner.hidden = false;
+    }
+
+    function hideError() {
+      el.errorBanner.hidden = true;
+      el.errorBanner.textContent = "";
+    }
+
+    async function fetchDriveJson(url) {
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!res.ok) {
+        const msg = data?.error?.message || `HTTP ${res.status}`;
+        throw new Error(msg);
+      }
+      return data;
+    }
+
+    async function fetchFolderName(folderId) {
+      try {
+        const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(folderId)}?fields=name&key=${encodeURIComponent(state.apiKey)}`;
+        const data = await fetchDriveJson(url);
+        return data.name || "";
+      } catch {
+        return "";
+      }
+    }
+
+    async function fetchAllDriveItems(folderId, extraQuery, orderBy = "createdTime desc") {
+      let items = [];
+      let pageToken = "";
+      const fields = "nextPageToken,files(id,name,mimeType,size,createdTime,modifiedTime,imageMediaMetadata(width,height))";
+      do {
+        const q = `'${folderId}' in parents and trashed = false and (${extraQuery})`;
+        const params = new URLSearchParams({
+          q,
+          fields,
+          pageSize: "100",
+          orderBy,
+          key: state.apiKey
+        });
+        if (pageToken) params.set("pageToken", pageToken);
+        const data = await fetchDriveJson(`https://www.googleapis.com/drive/v3/files?${params.toString()}`);
+        items = items.concat(data.files || []);
+        pageToken = data.nextPageToken || "";
+      } while (pageToken);
+      return items;
+    }
+
+    function renderAlbums() {
+      if (state.albums.length <= 1) {
+        el.albumsBar.hidden = true;
+        return;
+      }
+      el.albumsBar.hidden = false;
+      el.albumsBar.innerHTML = state.albums
+        .map((album) => {
+          const active = album.id === state.currentFolderId ? "active" : "";
+          return `<button type="button" class="album-pill ${active}" data-folder-id="${escapeHtml(album.id)}">${escapeHtml(album.name)}</button>`;
+        })
+        .join("");
+
+      el.albumsBar.querySelectorAll(".album-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.currentFolderId = btn.dataset.folderId;
+          renderAlbums();
+          loadFolderImages(state.currentFolderId);
+        });
+      });
+    }
+
+    async function loadFolderImages(folderId) {
+      hideError();
+      showSkeletons();
+      el.stats.textContent = "Memuat foto terbaru...";
+      try {
+        const files = await fetchAllDriveItems(folderId, "mimeType contains 'image/'", "createdTime desc");
+        state.allFiles = files;
+        applyFilterAndSort();
+      } catch (err) {
+        el.grid.innerHTML = "";
+        el.stats.textContent = "Gagal memuat foto";
+        showError(`Gagal memuat foto dari Google Drive: ${err.message}`);
+      }
+    }
+
+    async function loadGallery() {
+      if (!state.apiKey && CONFIG.STATIC_FILES.length > 0) {
+        hideError();
+        state.allFiles = CONFIG.STATIC_FILES;
+        applyFilterAndSort();
+        return;
+      }
+
+      if (!state.apiKey) {
+        el.grid.innerHTML = "";
+        el.stats.textContent = "Galeri belum dikonfigurasi";
+        showError("API Key Google Drive belum diisi di CONFIG.API_KEY.");
+        return;
+      }
+
+      hideError();
+      showSkeletons();
+      el.stats.textContent = "Menghubungkan ke galeri...";
+
+      try {
+        const [folderName, subfolders] = await Promise.all([
+          fetchFolderName(state.rootFolderId),
+          fetchAllDriveItems(state.rootFolderId, "mimeType = 'application/vnd.google-apps.folder'", "name")
+        ]);
+
+        const finalTitle = CONFIG.EVENT_TITLE || folderName || "Wedding Photo Gallery";
+        el.title.textContent = finalTitle;
+        document.title = `${finalTitle} — ${CONFIG.STUDIO_NAME}`;
+
+        state.albums = [
+          { id: state.rootFolderId, name: "Semua Foto" },
+          ...subfolders.map((f) => ({ id: f.id, name: f.name }))
+        ];
+        renderAlbums();
+
+        await loadFolderImages(state.currentFolderId);
+      } catch (err) {
+        el.grid.innerHTML = "";
+        el.stats.textContent = "Gagal terhubung";
+        showError(`Tidak dapat membuka folder galeri (${state.rootFolderId}): ${err.message}`);
+      }
+    }
+
+    function applyFilterAndSort() {
+      const query = el.search.value.trim().toLowerCase();
+      const sortBy = el.sort.value;
+
+      let list = state.allFiles.filter((f) => (f.name || "").toLowerCase().includes(query));
+
+      list.sort((a, b) => {
+        if (sortBy === "name-asc") return (a.name || "").localeCompare(b.name || "", undefined, { numeric: true });
+        if (sortBy === "name-desc") return (b.name || "").localeCompare(a.name || "", undefined, { numeric: true });
+        const timeA = new Date(a.createdTime || a.modifiedTime || 0).getTime();
+        const timeB = new Date(b.createdTime || b.modifiedTime || 0).getTime();
+        if (timeA !== timeB) {
+          return sortBy === "date-desc" ? timeB - timeA : timeA - timeB;
+        }
+        return (b.name || "").localeCompare(a.name || "", undefined, { numeric: true });
+      });
+
+      state.filteredFiles = list;
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const files = state.filteredFiles;
+      el.stats.textContent = `${files.length} momen${state.allFiles.length !== files.length ? ` (dari ${state.allFiles.length})` : ""} • Diurutkan dari terbaru`;
+
+      if (files.length === 0) {
+        el.grid.innerHTML = "";
+        el.empty.hidden = false;
+        return;
+      }
+
+      el.empty.hidden = true;
+      el.grid.innerHTML = files
+        .map((file, idx) => {
+          const thumb = getThumbUrl(file.id);
+          const fallback = getFallbackThumbUrl(file.id);
+          const downloadUrl = getDownloadUrl(file.id);
+          const capturedAt = formatTime(file.createdTime || file.modifiedTime);
+          const size = formatBytes(file.size);
+          const sub = [capturedAt, size].filter(Boolean).join(" • ") || "Siap diunduh";
+
+          return `
+            <article class="card">
+              <div class="thumb-wrap" data-index="${idx}" title="Klik untuk memperbesar">
+                <img
+                  src="${thumb}"
+                  alt="${escapeHtml(file.name)}"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${fallback}';}"
+                />
+                <div class="thumb-overlay">
+                  <span class="zoom-hint">Lihat Penuh</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <div class="card-meta">
+                  <div class="card-title" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
+                  <div class="card-sub">${escapeHtml(sub)}</div>
+                </div>
+                <a class="download-btn" href="${downloadUrl}" download="${escapeHtml(file.name)}" rel="noopener" title="Unduh ${escapeHtml(file.name)}">
+                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  Unduh
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      el.grid.querySelectorAll(".thumb-wrap").forEach((thumbEl) => {
+        thumbEl.addEventListener("click", () => {
+          openLightbox(Number(thumbEl.dataset.index));
+        });
+      });
+    }
+
+    function openLightbox(index) {
+      if (index < 0 || index >= state.filteredFiles.length) return;
+      state.activeIndex = index;
+      const file = state.filteredFiles[index];
+
+      el.lbTitle.textContent = file.name || "Foto";
+      const info = [
+        formatTime(file.createdTime || file.modifiedTime),
+        formatDimensions(file.imageMediaMetadata),
+        formatBytes(file.size)
+      ].filter(Boolean).join(" • ");
+      el.lbSub.textContent = `${index + 1} / ${state.filteredFiles.length}${info ? ` • ${info}` : ""}`;
+
+      el.lbImage.dataset.fb = "";
+      el.lbImage.src = getThumbUrl(file.id, CONFIG.LIGHTBOX_WIDTH);
+      el.lbImage.alt = file.name || "";
+      el.lbImage.onerror = () => {
+        if (!el.lbImage.dataset.fb) {
+          el.lbImage.dataset.fb = "1";
+          el.lbImage.src = getFallbackThumbUrl(file.id, CONFIG.LIGHTBOX_WIDTH);
+        }
+      };
+
+      el.lbDownload.href = getDownloadUrl(file.id);
+      el.lbDownload.setAttribute("download", file.name || "wedding-photo.jpg");
+
+      el.lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      el.lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function stepLightbox(delta) {
+      if (!state.filteredFiles.length) return;
+      const next = (state.activeIndex + delta + state.filteredFiles.length) % state.filteredFiles.length;
+      openLightbox(next);
+    }
+
+    // Touch swipe di mobile Lightbox
+    let touchStartX = 0;
+    el.lbStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    el.lbStage.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        stepLightbox(diff > 0 ? -1 : 1);
+      }
+    }, { passive: true });
+
+    // Event listeners
+    el.search.addEventListener("input", applyFilterAndSort);
+    el.sort.addEventListener("change", applyFilterAndSort);
+    el.refreshBtn.addEventListener("click", () => loadFolderImages(state.currentFolderId));
+
+    el.lbClose.addEventListener("click", closeLightbox);
+    el.lbPrev.addEventListener("click", () => stepLightbox(-1));
+    el.lbNext.addEventListener("click", () => stepLightbox(1));
+
+    el.lightbox.addEventListener("click", (e) => {
+      if (e.target === el.lightbox || e.target === el.lbStage) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!el.lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    // Init
+    applyBranding();
+    loadGallery();
+  </script>
+</body>
+</html>
