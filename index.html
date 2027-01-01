@@ -3,26 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wedding Photobooth Gallery</title>
+  <title>Test Gallery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #faf8f5;
-      --surface: #ffffff;
-      --surface-soft: #f3efe8;
-      --ink: #1f1d1a;
-      --ink-muted: #6e675f;
-      --gold: #b08d57;
-      --gold-dark: #8f6f3e;
-      --gold-soft: rgba(176, 141, 87, 0.12);
-      --border: #e8e2d8;
-      --shadow-sm: 0 4px 20px rgba(31, 29, 26, 0.04);
-      --shadow-md: 0 14px 36px rgba(31, 29, 26, 0.08);
-      --radius: 14px;
-      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg: #07090f;
+      --bg-elevated: #0e121d;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-hover: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(226, 182, 109, 0.42);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #e2b66d;
+      --gold-strong: #f3cc86;
+      --gold-soft: rgba(226, 182, 109, 0.14);
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --radius: 18px;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     * {
@@ -39,166 +41,368 @@
       font-family: var(--font-sans);
       background-color: var(--bg);
       background-image:
-        radial-gradient(at 15% 0%, rgba(176, 141, 87, 0.07) 0px, transparent 45%),
-        radial-gradient(at 85% 10%, rgba(176, 141, 87, 0.05) 0px, transparent 40%);
-      color: var(--ink);
+        radial-gradient(circle at 12% 10%, rgba(226, 182, 109, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(226, 182, 109, 0.06), transparent 42%);
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      line-height: 1.6;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
       width: 100%;
-      max-width: 1320px;
+      max-width: 1460px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* ==================== HEADER / HERO ==================== */
-    .topbar {
+    /* ==================== HEADER ==================== */
+    .header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(250, 248, 245, 0.88);
-      backdrop-filter: blur(14px);
+      z-index: 40;
+      background: rgba(7, 9, 15, 0.78);
+      backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
 
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      height: 64px;
-    }
-
-    .topbar-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
-    .brand-monogram {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--gold);
-      display: grid;
-      place-items: center;
-      font-family: var(--font-serif);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--gold-dark);
-      background: var(--surface);
-      flex-shrink: 0;
-    }
-
-    .brand-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 52px 24px 36px;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(250, 248, 245, 0) 100%);
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      background: var(--gold-soft);
-      border: 1px solid rgba(176, 141, 87, 0.25);
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(2.3rem, 5.5vw, 3.8rem);
-      font-weight: 600;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-
-    .hero-subtitle {
-      font-size: 0.96rem;
-      font-weight: 500;
-      color: var(--gold-dark);
-      letter-spacing: 0.04em;
-      margin-bottom: 12px;
-    }
-
-    .hero-message {
-      max-width: 600px;
-      margin: 0 auto 22px;
-      font-size: 0.94rem;
-      color: var(--ink-muted);
-    }
-
-    .hero-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 0 auto;
-      max-width: 240px;
-      color: var(--gold);
-    }
-
-    .hero-divider span {
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
-    /* ==================== TOOLBAR ==================== */
-    .toolbar {
+    .header-inner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 24px 0 10px;
+      padding: 14px 0;
     }
 
-    .gallery-meta {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: var(--ink-muted);
+      gap: 14px;
     }
 
-    .live-dot {
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, rgba(226, 182, 109, 0.25), rgba(129, 140, 248, 0.2));
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold-strong);
+      box-shadow: 0 0 24px rgba(226, 182, 109, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .live-pill.active {
+      color: #d1fae5;
+      border-color: rgba(52, 211, 153, 0.35);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .pulse-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--gold);
-      display: inline-block;
+      background: var(--muted);
+      position: relative;
+    }
+
+    .live-pill.active .pulse-dot {
+      background: var(--emerald);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e2b66d, #c89646);
+      color: #14110b;
+      border-color: transparent;
+      box-shadow: 0 8px 24px rgba(226, 182, 109, 0.24);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #f3cc86, #d9a755);
+      color: #0f0c07;
+      border-color: transparent;
+    }
+
+    /* ==================== MAIN 2-SECTION WORKSPACE ==================== */
+    main {
+      flex: 1;
+      padding: 26px 0 48px;
+    }
+
+    .error-banner {
+      margin-bottom: 20px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      color: #fecaca;
+      font-size: 0.88rem;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    /* ----- BAGIAN 1: SPOTLIGHT FOTO TERAKHIR MASUK ----- */
+    .latest-section {
+      position: sticky;
+      top: 94px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        0 0 45px rgba(226, 182, 109, 0.08);
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-strong);
+      background: var(--gold-soft);
+      border: 1px solid rgba(226, 182, 109, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .latest-time {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .spotlight-frame {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #0b0e17;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      min-height: 240px;
+      display: grid;
+      place-items: center;
+    }
+
+    .spotlight-frame img {
+      width: 100%;
+      max-height: 52vh;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+    }
+
+    .spotlight-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .spotlight-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(7, 9, 15, 0.78);
+      backdrop-filter: blur(8px);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+    }
+
+    .spotlight-info {
+      margin-top: 16px;
+    }
+
+    .spotlight-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spotlight-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .spotlight-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .recent-strip-label {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .recent-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .recent-thumb {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0b0e17;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .recent-thumb:hover,
+    .recent-thumb.active {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .recent-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ----- BAGIAN 2: GALLERY LIST PHOTO ----- */
+    .gallery-section {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .gallery-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .gallery-heading h2 {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .gallery-heading p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
     .controls {
@@ -217,213 +421,153 @@
       left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--ink-muted);
+      color: var(--muted);
       pointer-events: none;
     }
 
-    input[type="text"],
     input[type="search"],
     select {
       font-family: var(--font-sans);
-      background: var(--surface);
-      color: var(--ink);
+      background: var(--bg-elevated);
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 9px 14px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .search-box input {
       padding-left: 36px;
-      width: 215px;
+      width: 200px;
     }
 
-    input:focus,
+    input[type="search"]:focus,
     select:focus {
       border-color: var(--gold);
       box-shadow: 0 0 0 3px var(--gold-soft);
     }
 
-    .btn {
-      font-family: var(--font-sans);
+    .view-toggle {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 0.84rem;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      font-family: var(--font-sans);
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      transition: all 0.18s;
     }
 
-    .btn:hover {
-      border-color: var(--gold);
-      color: var(--gold-dark);
-      background: #fff;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    .btn-primary:hover {
-      background: var(--gold-dark);
-      border-color: var(--gold-dark);
-      color: #fff;
-    }
-
-    .btn-gold {
+    .view-btn.active {
       background: var(--gold);
-      color: #fff;
-      border-color: var(--gold);
+      color: #14110b;
     }
 
-    .btn-gold:hover {
-      background: var(--gold-dark);
-      border-color: var(--gold-dark);
-      color: #fff;
-    }
-
-    /* Albums / Subfolder Pills */
     .albums-bar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 8px;
-      padding: 14px 0 4px;
+      margin-bottom: 18px;
     }
 
     .album-pill {
       font-family: var(--font-sans);
       background: var(--surface);
-      color: var(--ink-muted);
+      color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 7px 16px;
-      font-size: 0.83rem;
-      font-weight: 500;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.18s;
     }
 
     .album-pill:hover {
-      color: var(--ink);
-      border-color: var(--gold);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     .album-pill.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
+      background: var(--gold-soft);
+      color: var(--gold-strong);
+      border-color: var(--border-strong);
     }
 
-    /* Error Banner */
-    .error-banner {
-      margin: 24px auto;
-      max-width: 640px;
-      color: #991b1b;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      padding: 14px 18px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      text-align: center;
-    }
-
-    /* ==================== GALLERY BODY ==================== */
-    main {
-      flex: 1;
-    }
-
-    .gallery-grid {
+    /* Grid Mode */
+    .photo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
       align-items: start;
-      padding: 18px 0 64px;
     }
 
-    .card {
-      background: var(--surface);
+    .photo-card {
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px 10px 12px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: rgba(176, 141, 87, 0.45);
-    }
-
-    .thumb-wrap {
-      position: relative;
-      border-radius: 9px;
+      border-radius: 15px;
       overflow: hidden;
-      background: var(--surface-soft);
-      cursor: zoom-in;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .thumb-wrap img {
+    .photo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-thumb {
+      position: relative;
+      background: #07090f;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .card-thumb img {
       width: 100%;
       height: auto;
       display: block;
-      transition: transform 0.45s ease;
+      transition: transform 0.4s ease;
     }
 
-    .card:hover .thumb-wrap img {
-      transform: scale(1.025);
+    .photo-card:hover .card-thumb img {
+      transform: scale(1.035);
     }
 
-    .thumb-overlay {
+    .new-chip {
       position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 60%, rgba(20, 18, 15, 0.32) 100%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-start;
-      padding: 10px;
-      pointer-events: none;
-    }
-
-    .card:hover .thumb-overlay {
-      opacity: 1;
-    }
-
-    .zoom-hint {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #fff;
-      background: rgba(20, 18, 15, 0.65);
-      backdrop-filter: blur(4px);
-      padding: 4px 10px;
+      top: 10px;
+      left: 10px;
+      background: rgba(7, 9, 15, 0.82);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
       border-radius: 999px;
+      backdrop-filter: blur(6px);
     }
 
-    .card-footer {
+    .card-body {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 4px 2px;
+      padding: 11px 12px;
     }
 
     .card-meta {
@@ -434,47 +578,85 @@
     .card-title {
       font-size: 0.84rem;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .card-sub {
-      font-size: 0.75rem;
-      color: var(--ink-muted);
+      font-size: 0.74rem;
+      color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .download-btn {
+    .dl-btn {
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       font-weight: 600;
       text-decoration: none;
-      transition: all 0.2s ease;
+      background: var(--gold-soft);
+      color: var(--gold-strong);
+      border: 1px solid rgba(226, 182, 109, 0.3);
+      transition: all 0.18s;
     }
 
-    .download-btn:hover {
+    .dl-btn:hover {
       background: var(--gold);
-      color: #fff;
+      color: #14110b;
       border-color: var(--gold);
+    }
+
+    /* List Mode */
+    .photo-grid.list-mode {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .photo-grid.list-mode .photo-card {
+      display: flex;
+      align-items: center;
+      padding: 8px;
+      gap: 14px;
+    }
+
+    .photo-grid.list-mode .card-thumb {
+      width: 96px;
+      height: 72px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .photo-grid.list-mode .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-grid.list-mode .new-chip {
+      top: 5px;
+      left: 5px;
+      font-size: 0.62rem;
+      padding: 2px 6px;
+    }
+
+    .photo-grid.list-mode .card-body {
+      flex: 1;
+      padding: 0 6px 0 0;
     }
 
     /* Skeleton */
     .skeleton {
       aspect-ratio: 4 / 3;
-      border-radius: var(--radius);
-      background: linear-gradient(90deg, #efeae2 25%, #f7f4ee 50%, #efeae2 75%);
+      border-radius: 15px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.03) 25%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.03) 75%);
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite;
       border: 1px solid var(--border);
@@ -487,9 +669,33 @@
 
     .empty-state {
       text-align: center;
-      padding: 64px 20px;
-      color: var(--ink-muted);
-      font-size: 0.95rem;
+      padding: 56px 20px;
+      color: var(--muted);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 60;
+      background: rgba(14, 18, 29, 0.94);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
     }
 
     /* ==================== LIGHTBOX ==================== */
@@ -497,11 +703,10 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(18, 16, 14, 0.95);
-      backdrop-filter: blur(10px);
+      background: rgba(5, 7, 12, 0.95);
+      backdrop-filter: blur(12px);
       display: none;
       flex-direction: column;
-      color: #f8f6f2;
     }
 
     .lightbox.open {
@@ -514,12 +719,10 @@
       justify-content: space-between;
       gap: 12px;
       padding: 14px 22px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid var(--border);
     }
 
-    .lb-info {
-      min-width: 0;
-    }
+    .lb-info { min-width: 0; }
 
     .lb-title {
       font-size: 0.96rem;
@@ -530,8 +733,8 @@
     }
 
     .lb-sub {
-      font-size: 0.79rem;
-      color: #b8b0a6;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     .lb-actions {
@@ -539,18 +742,6 @@
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
-    }
-
-    .lb-close-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.16);
-    }
-
-    .lb-close-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.3);
     }
 
     .lb-stage {
@@ -567,8 +758,8 @@
       max-width: 100%;
       max-height: calc(100vh - 108px);
       object-fit: contain;
-      border-radius: 8px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      border-radius: 10px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
       user-select: none;
     }
 
@@ -579,172 +770,183 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(20, 18, 16, 0.72);
+      border: 1px solid var(--border);
+      background: rgba(14, 18, 29, 0.82);
       color: #fff;
       font-size: 1.3rem;
       cursor: pointer;
       display: grid;
       place-items: center;
-      transition: background 0.2s, border-color 0.2s;
+      transition: all 0.2s;
     }
 
     .lb-nav:hover {
       background: var(--gold);
+      color: #14110b;
       border-color: var(--gold);
     }
 
     .lb-prev { left: 16px; }
     .lb-next { right: 16px; }
 
-    /* ==================== FOOTER STUDIO ==================== */
+    /* ==================== FOOTER ==================== */
     .footer {
-      background: var(--surface);
       border-top: 1px solid var(--border);
-      padding: 40px 0 32px;
+      background: rgba(14, 18, 29, 0.65);
+      padding: 28px 0;
       text-align: center;
     }
 
     .footer-brand {
       font-family: var(--font-serif);
-      font-size: 1.65rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      color: var(--ink);
-      letter-spacing: 0.01em;
-      margin-bottom: 4px;
+      color: var(--gold-strong);
     }
 
     .footer-tagline {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      margin-bottom: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .footer-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--gold-dark);
-      text-decoration: none;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(176, 141, 87, 0.24);
-      transition: all 0.2s;
-    }
-
-    .footer-link:hover {
-      background: var(--gold);
-      color: #fff;
-      border-color: var(--gold);
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
     }
 
     .footer-copy {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
+      font-size: 0.76rem;
+      color: #64748b;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 1040px) {
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+      .latest-section {
+        position: static;
+      }
     }
 
     @media (max-width: 640px) {
-      .container { padding: 0 16px; }
-      .hero { padding: 36px 16px 28px; }
+      .container { padding: 0 14px; }
+      .latest-section, .gallery-section { padding: 16px; border-radius: 18px; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 11px; }
+      .card-body { flex-direction: column; align-items: stretch; gap: 8px; }
+      .dl-btn { justify-content: center; }
       .search-box input { width: 155px; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .card { padding: 7px 7px 10px; border-radius: 11px; }
-      .card-footer { flex-direction: column; align-items: stretch; gap: 8px; }
-      .download-btn { justify-content: center; }
-      .lb-nav { width: 38px; height: 38px; }
-      .lb-top { padding: 12px 14px; }
+      .spotlight-actions { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- Top Bar -->
-  <nav class="topbar">
-    <div class="container topbar-inner">
-      <a href="#top" class="topbar-brand">
-        <span class="brand-monogram" id="brandMonogram">W</span>
-        <span class="brand-label" id="topbarStudioName">Wedding Photobooth</span>
-      </a>
-      <div class="topbar-actions">
-        <button class="btn" id="refreshBtn" type="button" title="Muat ulang foto terbaru">
-          ↻ Perbarui
-        </button>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" id="brandMonogram">K</div>
+        <div>
+          <div class="brand-kicker" id="headerStudio">Live Photobooth</div>
+          <h1 id="eventTitle">The Gallery</h1>
+        </div>
       </div>
-    </div>
-  </nav>
 
-  <!-- Wedding Header / Hero -->
-  <header id="top" class="hero">
-    <div class="container">
-      <div class="hero-badge">✦ Wedding Photobooth Gallery ✦</div>
-      <h1 id="galleryTitle">Wedding Moments</h1>
-      <p id="gallerySubtitle" class="hero-subtitle"></p>
-      <p id="galleryMessage" class="hero-message"></p>
-      <div class="hero-divider" aria-hidden="true">
-        <span></span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-        </svg>
-        <span></span>
+      <div class="header-actions">
+        <button id="autoSyncBtn" class="live-pill active" type="button" title="Otomatis cek foto terbaru tiap 15 detik">
+          <span class="pulse-dot"></span>
+          <span id="autoSyncLabel">Auto-Sync Aktif</span>
+        </button>
+        <button id="refreshBtn" class="btn" type="button">↻ Perbarui</button>
       </div>
     </div>
   </header>
 
-  <!-- Body: Gallery -->
+  <!-- Body: 2 Bagian (Foto Terakhir Masuk + List Gallery Photo) -->
   <main class="container">
-    <div class="toolbar">
-      <div class="gallery-meta">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span id="galleryStats">Memuat galeri...</span>
-      </div>
+    <div id="errorBanner" class="error-banner" hidden></div>
 
-      <div class="controls">
-        <div class="search-box">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="M21 21l-4.35-4.35"></path>
-          </svg>
-          <input type="search" id="searchInput" placeholder="Cari foto..." />
+    <div class="split-layout">
+      <!-- BAGIAN 1: FOTO TERAKHIR BARU MASUK -->
+      <aside class="latest-section" aria-label="Foto Terakhir Masuk">
+        <div class="section-head">
+          <span class="section-tag">✦ Baru Masuk</span>
+          <span class="latest-time" id="latestTime">Menunggu data...</span>
         </div>
 
-        <select id="sortSelect" aria-label="Urutkan foto">
-          <option value="date-desc" selected>Foto Terbaru</option>
-          <option value="date-asc">Foto Terlama</option>
-          <option value="name-asc">Nama A → Z</option>
-          <option value="name-desc">Nama Z → A</option>
-        </select>
-      </div>
-    </div>
+        <div id="spotlightFrame" class="spotlight-frame" title="Klik untuk memperbesar">
+          <span class="spotlight-badge">LATEST SHOT</span>
+          <img id="spotlightImg" src="" alt="Foto terbaru" referrerpolicy="no-referrer" />
+        </div>
 
-    <div id="albumsBar" class="albums-bar" hidden></div>
-    <div id="errorBanner" class="error-banner" hidden></div>
-    <div id="galleryGrid" class="gallery-grid"></div>
-    <div id="emptyState" class="empty-state" hidden>
-      Belum ada foto yang ditemukan.
+        <div class="spotlight-info">
+          <div id="spotlightName" class="spotlight-name">Memuat foto terbaru...</div>
+          <div id="spotlightMeta" class="spotlight-meta">Menghubungkan ke Google Drive</div>
+        </div>
+
+        <div class="spotlight-actions">
+          <a id="spotlightDownload" class="btn btn-gold" href="#" rel="noopener">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download Foto Ini
+          </a>
+          <button id="spotlightZoom" class="btn" type="button">Perbesar</button>
+        </div>
+
+        <div class="recent-strip-label">4 Foto Paling Baru</div>
+        <div id="recentStrip" class="recent-strip"></div>
+      </aside>
+
+      <!-- BAGIAN 2: GALLERY LIST PHOTO -->
+      <section class="gallery-section" aria-label="Daftar Galeri Foto">
+        <div class="gallery-toolbar">
+          <div class="gallery-heading">
+            <h2>Daftar Galeri Foto</h2>
+            <p id="galleryStats">Memuat koleksi foto...</p>
+          </div>
+
+          <div class="controls">
+            <div class="search-box">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="M21 21l-4.35-4.35"></path>
+              </svg>
+              <input type="search" id="searchInput" placeholder="Cari foto..." />
+            </div>
+
+            <select id="sortSelect" aria-label="Urutkan foto">
+              <option value="date-desc" selected>Terbaru</option>
+              <option value="date-asc">Terlama</option>
+              <option value="name-asc">Nama A → Z</option>
+              <option value="name-desc">Nama Z → A</option>
+            </select>
+
+            <div class="view-toggle" role="group" aria-label="Mode tampilan">
+              <button id="viewGridBtn" class="view-btn active" type="button">Grid</button>
+              <button id="viewListBtn" class="view-btn" type="button">List</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="albumsBar" class="albums-bar" hidden></div>
+        <div id="photoGrid" class="photo-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>Belum ada foto yang ditemukan.</div>
+      </section>
     </div>
   </main>
 
-  <!-- Footer Studio -->
+  <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <div id="footerStudioName" class="footer-brand">Studio Photobooth</div>
-      <p id="footerTagline" class="footer-tagline"></p>
-      <div id="footerLinks" class="footer-links"></div>
+      <div id="footerStudio" class="footer-brand">KRAFTA Ampana</div>
+      <p id="footerTagline" class="footer-tagline">Wedding Photobooth & Instant Print Experience</p>
       <p id="footerCopy" class="footer-copy"></p>
     </div>
   </footer>
 
-  <!-- Lightbox Preview -->
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">✦ Foto baru baru saja masuk ke galeri!</div>
+
+  <!-- Lightbox -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
     <div class="lb-top">
       <div class="lb-info">
@@ -758,9 +960,9 @@
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          Download Foto
+          Download Asli
         </a>
-        <button id="lbClose" class="btn lb-close-btn" type="button" aria-label="Tutup">✕ Tutup</button>
+        <button id="lbClose" class="btn" type="button">✕ Tutup</button>
       </div>
     </div>
     <div id="lbStage" class="lb-stage">
@@ -773,28 +975,19 @@
   <script>
     /**
      * =========================================================================
-     * KONFIGURASI TEMPLATE WEDDING PHOTOBOOTH (EDIT BAGIAN INI)
+     * KONFIGURASI LIVE GALLERY (EDIT BAGIAN INI)
      * =========================================================================
      */
     const CONFIG = {
-      // 1. Informasi Acara Wedding (Header)
-      EVENT_TITLE: "The Wedding Gallery", // Contoh: "Raka & Nadia" (kosongkan "" jika ingin otomatis pakai nama folder Drive)
-      EVENT_SUBTITLE: "Wedding Photobooth Memories", // Contoh: "29 Desember 2026 • Ballroom Jakarta"
-      EVENT_MESSAGE: "Terima kasih telah hadir dan merayakan hari bahagia bersama kami. Klik foto untuk memperbesar atau tekan tombol Unduh untuk menyimpan foto asli.",
-
-      // 2. Identitas Studio Anda (Footer & Topbar)
-      STUDIO_NAME: "KRAFTA Ampana", // <-- Ganti dengan nama studio Anda
-      STUDIO_TAGLINE: "Wedding Photobooth & Instant Print Experience",
-      STUDIO_INSTAGRAM: "", // Contoh: "@luminaphotobooth" (kosongkan jika tidak ingin tampil)
-      STUDIO_WHATSAPP: "",  // Contoh: "https://wa.me/6281234567890" (kosongkan jika tidak ingin tampil)
-      STUDIO_WEBSITE: "",   // Contoh: "https://luminastudio.id" (kosongkan jika tidak ingin tampil)
-
-      // 3. Google Drive Settings
-      FOLDER_ID: "1wxYywRjZd_ujZo5ZOpnI5W_rMNfNlSox",
+      EVENT_TITLE: "The Gallery",
+      STUDIO_NAME: "Kravix",
+      STUDIO_TAGLINE: "Photobooth & Instant Print Experience",
+      FOLDER_ID: "1t1OQjDBot8vjABsCnkuTbg78BVXml24G",
       API_KEY: "AIzaSyCSDsaqzn87ZF-mxpzJdbYf4HXkUNgVpaA",
-      THUMB_WIDTH: 680,
-      LIGHTBOX_WIDTH: 2048,
-      STATIC_FILES: []
+      AUTO_SYNC_MS: 15000, // Cek foto terbaru setiap 15 detik
+      SPOTLIGHT_WIDTH: 1400,
+      THUMB_WIDTH: 600,
+      LIGHTBOX_WIDTH: 2048
     };
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -803,31 +996,53 @@
     const state = {
       rootFolderId: initialFolderId,
       currentFolderId: initialFolderId,
-      apiKey: CONFIG.API_KEY,
       albums: [],
       allFiles: [],
+      newestFiles: [],
       filteredFiles: [],
-      activeIndex: -1
+      featuredId: null,
+      activeLightboxList: [],
+      activeIndex: -1,
+      autoSync: true,
+      syncTimer: null,
+      lastTopFileId: null,
+      viewMode: "grid"
     };
 
     const el = {
       monogram: document.getElementById("brandMonogram"),
-      topbarStudio: document.getElementById("topbarStudioName"),
-      title: document.getElementById("galleryTitle"),
-      subtitle: document.getElementById("gallerySubtitle"),
-      message: document.getElementById("galleryMessage"),
-      stats: document.getElementById("galleryStats"),
+      headerStudio: document.getElementById("headerStudio"),
+      eventTitle: document.getElementById("eventTitle"),
+      autoSyncBtn: document.getElementById("autoSyncBtn"),
+      autoSyncLabel: document.getElementById("autoSyncLabel"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      errorBanner: document.getElementById("errorBanner"),
+
+      // Bagian 1: Spotlight Foto Terakhir
+      latestTime: document.getElementById("latestTime"),
+      spotlightFrame: document.getElementById("spotlightFrame"),
+      spotlightImg: document.getElementById("spotlightImg"),
+      spotlightName: document.getElementById("spotlightName"),
+      spotlightMeta: document.getElementById("spotlightMeta"),
+      spotlightDownload: document.getElementById("spotlightDownload"),
+      spotlightZoom: document.getElementById("spotlightZoom"),
+      recentStrip: document.getElementById("recentStrip"),
+
+      // Bagian 2: Gallery List Photo
+      galleryStats: document.getElementById("galleryStats"),
       search: document.getElementById("searchInput"),
       sort: document.getElementById("sortSelect"),
-      refreshBtn: document.getElementById("refreshBtn"),
+      viewGridBtn: document.getElementById("viewGridBtn"),
+      viewListBtn: document.getElementById("viewListBtn"),
       albumsBar: document.getElementById("albumsBar"),
-      errorBanner: document.getElementById("errorBanner"),
-      grid: document.getElementById("galleryGrid"),
-      empty: document.getElementById("emptyState"),
-      footerStudio: document.getElementById("footerStudioName"),
+      photoGrid: document.getElementById("photoGrid"),
+      emptyState: document.getElementById("emptyState"),
+
+      // Footer & Toast & Lightbox
+      footerStudio: document.getElementById("footerStudio"),
       footerTagline: document.getElementById("footerTagline"),
-      footerLinks: document.getElementById("footerLinks"),
       footerCopy: document.getElementById("footerCopy"),
+      toast: document.getElementById("toast"),
       lightbox: document.getElementById("lightbox"),
       lbStage: document.getElementById("lbStage"),
       lbTitle: document.getElementById("lbTitle"),
@@ -840,48 +1055,34 @@
     };
 
     function applyBranding() {
-      const studio = (CONFIG.STUDIO_NAME || "Photobooth Studio").trim();
+      const studio = (CONFIG.STUDIO_NAME || "KRAFTA Ampana").trim();
       el.monogram.textContent = studio.charAt(0).toUpperCase();
-      el.topbarStudio.textContent = studio;
-
-      el.title.textContent = CONFIG.EVENT_TITLE || "Wedding Photo Gallery";
-      el.subtitle.textContent = CONFIG.EVENT_SUBTITLE || "";
-      el.subtitle.hidden = !CONFIG.EVENT_SUBTITLE;
-      el.message.textContent = CONFIG.EVENT_MESSAGE || "";
-      el.message.hidden = !CONFIG.EVENT_MESSAGE;
-
+      el.headerStudio.textContent = `${studio} • Live Photobooth`;
+      el.eventTitle.textContent = CONFIG.EVENT_TITLE || "Wedding Photo Gallery";
       el.footerStudio.textContent = studio;
       el.footerTagline.textContent = CONFIG.STUDIO_TAGLINE || "";
-      el.footerTagline.hidden = !CONFIG.STUDIO_TAGLINE;
-
-      const links = [];
-      if (CONFIG.STUDIO_INSTAGRAM) {
-        const handle = CONFIG.STUDIO_INSTAGRAM.replace(/^@/, "");
-        links.push(`<a class="footer-link" href="https://instagram.com/${encodeURIComponent(handle)}" target="_blank" rel="noopener">Instagram ${escapeHtml(CONFIG.STUDIO_INSTAGRAM)}</a>`);
-      }
-      if (CONFIG.STUDIO_WHATSAPP) {
-        links.push(`<a class="footer-link" href="${escapeHtml(CONFIG.STUDIO_WHATSAPP)}" target="_blank" rel="noopener">WhatsApp Studio</a>`);
-      }
-      if (CONFIG.STUDIO_WEBSITE) {
-        links.push(`<a class="footer-link" href="${escapeHtml(CONFIG.STUDIO_WEBSITE)}" target="_blank" rel="noopener">Website</a>`);
-      }
-      el.footerLinks.innerHTML = links.join("");
-      el.footerLinks.hidden = links.length === 0;
-
-      const year = new Date().getFullYear();
-      el.footerCopy.textContent = `© ${year} ${studio}. All rights reserved.`;
+      el.footerCopy.textContent = `© ${new Date().getFullYear()} ${studio}. All rights reserved.`;
     }
 
-    function getThumbUrl(fileId, width = CONFIG.THUMB_WIDTH) {
+    function getThumbUrl(fileId, width) {
       return `https://lh3.googleusercontent.com/d/${encodeURIComponent(fileId)}=w${width}`;
     }
 
-    function getFallbackThumbUrl(fileId, width = CONFIG.THUMB_WIDTH) {
+    function getFallbackThumbUrl(fileId, width) {
       return `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w${width}`;
     }
 
     function getDownloadUrl(fileId) {
       return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(fileId)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function formatBytes(bytes) {
@@ -909,43 +1110,38 @@
       return `${meta.width} × ${meta.height}`;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function showToast(text) {
+      el.toast.textContent = text;
+      el.toast.classList.add("show");
+      setTimeout(() => el.toast.classList.remove("show"), 3500);
     }
 
-    function showSkeletons(count = 8) {
-      el.grid.innerHTML = Array.from({ length: count }, () => '<div class="skeleton"></div>').join("");
-      el.empty.hidden = true;
-    }
-
-    function showError(message) {
-      el.errorBanner.textContent = message;
+    function showError(msg) {
+      el.errorBanner.textContent = msg;
       el.errorBanner.hidden = false;
     }
 
     function hideError() {
       el.errorBanner.hidden = true;
-      el.errorBanner.textContent = "";
+    }
+
+    function showSkeletons(count = 8) {
+      el.photoGrid.innerHTML = Array.from({ length: count }, () => '<div class="skeleton"></div>').join("");
+      el.emptyState.hidden = true;
     }
 
     async function fetchDriveJson(url) {
       const res = await fetch(url);
       const data = await res.json();
       if (!res.ok) {
-        const msg = data?.error?.message || `HTTP ${res.status}`;
-        throw new Error(msg);
+        throw new Error(data?.error?.message || `HTTP ${res.status}`);
       }
       return data;
     }
 
     async function fetchFolderName(folderId) {
       try {
-        const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(folderId)}?fields=name&key=${encodeURIComponent(state.apiKey)}`;
+        const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(folderId)}?fields=name&key=${encodeURIComponent(CONFIG.API_KEY)}`;
         const data = await fetchDriveJson(url);
         return data.name || "";
       } catch {
@@ -964,7 +1160,7 @@
           fields,
           pageSize: "100",
           orderBy,
-          key: state.apiKey
+          key: CONFIG.API_KEY
         });
         if (pageToken) params.set("pageToken", pageToken);
         const data = await fetchDriveJson(`https://www.googleapis.com/drive/v3/files?${params.toString()}`);
@@ -972,6 +1168,75 @@
         pageToken = data.nextPageToken || "";
       } while (pageToken);
       return items;
+    }
+
+    function sortNewestFirst(files) {
+      return [...files].sort((a, b) => {
+        const tA = new Date(a.createdTime || a.modifiedTime || 0).getTime();
+        const tB = new Date(b.createdTime || b.modifiedTime || 0).getTime();
+        if (tA !== tB) return tB - tA;
+        return (b.name || "").localeCompare(a.name || "", undefined, { numeric: true });
+      });
+    }
+
+    function renderSpotlight(file) {
+      if (!file) {
+        el.latestTime.textContent = "Belum ada foto";
+        el.spotlightName.textContent = "Belum ada foto masuk";
+        el.spotlightMeta.textContent = "Folder Drive masih kosong";
+        el.spotlightImg.removeAttribute("src");
+        el.spotlightDownload.href = "#";
+        return;
+      }
+
+      state.featuredId = file.id;
+      const timeStr = formatTime(file.createdTime || file.modifiedTime);
+      const info = [
+        formatDimensions(file.imageMediaMetadata),
+        formatBytes(file.size)
+      ].filter(Boolean).join(" • ");
+
+      el.latestTime.textContent = timeStr || "Baru saja";
+      el.spotlightName.textContent = file.name || "Foto Terbaru";
+      el.spotlightMeta.textContent = info || "Siap diunduh resolusi penuh";
+
+      el.spotlightImg.dataset.fb = "";
+      el.spotlightImg.src = getThumbUrl(file.id, CONFIG.SPOTLIGHT_WIDTH);
+      el.spotlightImg.alt = file.name || "Foto terbaru";
+      el.spotlightImg.onerror = () => {
+        if (!el.spotlightImg.dataset.fb) {
+          el.spotlightImg.dataset.fb = "1";
+          el.spotlightImg.src = getFallbackThumbUrl(file.id, CONFIG.SPOTLIGHT_WIDTH);
+        }
+      };
+
+      el.spotlightDownload.href = getDownloadUrl(file.id);
+      el.spotlightDownload.setAttribute("download", file.name || "latest-photo.jpg");
+
+      renderRecentStrip();
+    }
+
+    function renderRecentStrip() {
+      const topFour = state.newestFiles.slice(0, 4);
+      el.recentStrip.innerHTML = topFour
+        .map((file) => {
+          const active = file.id === state.featuredId ? "active" : "";
+          const thumb = getThumbUrl(file.id, 300);
+          const fallback = getFallbackThumbUrl(file.id, 300);
+          return `
+            <button type="button" class="recent-thumb ${active}" data-id="${escapeHtml(file.id)}" title="${escapeHtml(file.name)}">
+              <img src="${thumb}" alt="${escapeHtml(file.name)}" referrerpolicy="no-referrer" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${fallback}';}" />
+            </button>
+          `;
+        })
+        .join("");
+
+      el.recentStrip.querySelectorAll(".recent-thumb").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = state.newestFiles.find((f) => f.id === btn.dataset.id);
+          if (chosen) renderSpotlight(chosen);
+        });
+      });
     }
 
     function renderAlbums() {
@@ -990,68 +1255,11 @@
       el.albumsBar.querySelectorAll(".album-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.currentFolderId = btn.dataset.folderId;
+          state.lastTopFileId = null;
           renderAlbums();
-          loadFolderImages(state.currentFolderId);
+          loadFolderImages(state.currentFolderId, false);
         });
       });
-    }
-
-    async function loadFolderImages(folderId) {
-      hideError();
-      showSkeletons();
-      el.stats.textContent = "Memuat foto terbaru...";
-      try {
-        const files = await fetchAllDriveItems(folderId, "mimeType contains 'image/'", "createdTime desc");
-        state.allFiles = files;
-        applyFilterAndSort();
-      } catch (err) {
-        el.grid.innerHTML = "";
-        el.stats.textContent = "Gagal memuat foto";
-        showError(`Gagal memuat foto dari Google Drive: ${err.message}`);
-      }
-    }
-
-    async function loadGallery() {
-      if (!state.apiKey && CONFIG.STATIC_FILES.length > 0) {
-        hideError();
-        state.allFiles = CONFIG.STATIC_FILES;
-        applyFilterAndSort();
-        return;
-      }
-
-      if (!state.apiKey) {
-        el.grid.innerHTML = "";
-        el.stats.textContent = "Galeri belum dikonfigurasi";
-        showError("API Key Google Drive belum diisi di CONFIG.API_KEY.");
-        return;
-      }
-
-      hideError();
-      showSkeletons();
-      el.stats.textContent = "Menghubungkan ke galeri...";
-
-      try {
-        const [folderName, subfolders] = await Promise.all([
-          fetchFolderName(state.rootFolderId),
-          fetchAllDriveItems(state.rootFolderId, "mimeType = 'application/vnd.google-apps.folder'", "name")
-        ]);
-
-        const finalTitle = CONFIG.EVENT_TITLE || folderName || "Wedding Photo Gallery";
-        el.title.textContent = finalTitle;
-        document.title = `${finalTitle} — ${CONFIG.STUDIO_NAME}`;
-
-        state.albums = [
-          { id: state.rootFolderId, name: "Semua Foto" },
-          ...subfolders.map((f) => ({ id: f.id, name: f.name }))
-        ];
-        renderAlbums();
-
-        await loadFolderImages(state.currentFolderId);
-      } catch (err) {
-        el.grid.innerHTML = "";
-        el.stats.textContent = "Gagal terhubung";
-        showError(`Tidak dapat membuka folder galeri (${state.rootFolderId}): ${err.message}`);
-      }
     }
 
     function applyFilterAndSort() {
@@ -1059,45 +1267,47 @@
       const sortBy = el.sort.value;
 
       let list = state.allFiles.filter((f) => (f.name || "").toLowerCase().includes(query));
-
       list.sort((a, b) => {
         if (sortBy === "name-asc") return (a.name || "").localeCompare(b.name || "", undefined, { numeric: true });
         if (sortBy === "name-desc") return (b.name || "").localeCompare(a.name || "", undefined, { numeric: true });
-        const timeA = new Date(a.createdTime || a.modifiedTime || 0).getTime();
-        const timeB = new Date(b.createdTime || b.modifiedTime || 0).getTime();
-        if (timeA !== timeB) {
-          return sortBy === "date-desc" ? timeB - timeA : timeA - timeB;
-        }
+        const tA = new Date(a.createdTime || a.modifiedTime || 0).getTime();
+        const tB = new Date(b.createdTime || b.modifiedTime || 0).getTime();
+        if (tA !== tB) return sortBy === "date-desc" ? tB - tA : tA - tB;
         return (b.name || "").localeCompare(a.name || "", undefined, { numeric: true });
       });
 
       state.filteredFiles = list;
-      renderGrid();
+      renderGalleryList();
     }
 
-    function renderGrid() {
+    function renderGalleryList() {
       const files = state.filteredFiles;
-      el.stats.textContent = `${files.length} momen${state.allFiles.length !== files.length ? ` (dari ${state.allFiles.length})` : ""} • Diurutkan dari terbaru`;
+      const latestId = state.newestFiles[0]?.id;
+
+      el.galleryStats.textContent = `${files.length} foto${state.allFiles.length !== files.length ? ` (dari ${state.allFiles.length})` : ""}`;
+      el.photoGrid.classList.toggle("list-mode", state.viewMode === "list");
 
       if (files.length === 0) {
-        el.grid.innerHTML = "";
-        el.empty.hidden = false;
+        el.photoGrid.innerHTML = "";
+        el.emptyState.hidden = false;
         return;
       }
 
-      el.empty.hidden = true;
-      el.grid.innerHTML = files
+      el.emptyState.hidden = true;
+      el.photoGrid.innerHTML = files
         .map((file, idx) => {
-          const thumb = getThumbUrl(file.id);
-          const fallback = getFallbackThumbUrl(file.id);
+          const thumb = getThumbUrl(file.id, CONFIG.THUMB_WIDTH);
+          const fallback = getFallbackThumbUrl(file.id, CONFIG.THUMB_WIDTH);
           const downloadUrl = getDownloadUrl(file.id);
-          const capturedAt = formatTime(file.createdTime || file.modifiedTime);
-          const size = formatBytes(file.size);
-          const sub = [capturedAt, size].filter(Boolean).join(" • ") || "Siap diunduh";
+          const timeStr = formatTime(file.createdTime || file.modifiedTime);
+          const sizeStr = formatBytes(file.size);
+          const sub = [timeStr, sizeStr].filter(Boolean).join(" • ") || "Siap diunduh";
+          const isLatest = file.id === latestId;
 
           return `
-            <article class="card">
-              <div class="thumb-wrap" data-index="${idx}" title="Klik untuk memperbesar">
+            <article class="photo-card">
+              <div class="card-thumb" data-index="${idx}" title="Klik untuk memperbesar">
+                ${isLatest ? '<span class="new-chip">TERBARU</span>' : ""}
                 <img
                   src="${thumb}"
                   alt="${escapeHtml(file.name)}"
@@ -1105,16 +1315,13 @@
                   referrerpolicy="no-referrer"
                   onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='${fallback}';}"
                 />
-                <div class="thumb-overlay">
-                  <span class="zoom-hint">Lihat Penuh</span>
-                </div>
               </div>
-              <div class="card-footer">
+              <div class="card-body">
                 <div class="card-meta">
                   <div class="card-title" title="${escapeHtml(file.name)}">${escapeHtml(file.name)}</div>
                   <div class="card-sub">${escapeHtml(sub)}</div>
                 </div>
-                <a class="download-btn" href="${downloadUrl}" download="${escapeHtml(file.name)}" rel="noopener" title="Unduh ${escapeHtml(file.name)}">
+                <a class="dl-btn" href="${downloadUrl}" download="${escapeHtml(file.name)}" rel="noopener" title="Unduh ${escapeHtml(file.name)}">
                   <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
@@ -1128,17 +1335,102 @@
         })
         .join("");
 
-      el.grid.querySelectorAll(".thumb-wrap").forEach((thumbEl) => {
+      el.photoGrid.querySelectorAll(".card-thumb").forEach((thumbEl) => {
         thumbEl.addEventListener("click", () => {
-          openLightbox(Number(thumbEl.dataset.index));
+          openLightbox(state.filteredFiles, Number(thumbEl.dataset.index));
         });
       });
     }
 
-    function openLightbox(index) {
-      if (index < 0 || index >= state.filteredFiles.length) return;
+    async function loadFolderImages(folderId, silent = false) {
+      if (!silent) {
+        hideError();
+        showSkeletons();
+        el.galleryStats.textContent = "Memuat foto...";
+      }
+
+      try {
+        const files = await fetchAllDriveItems(folderId, "mimeType contains 'image/'", "createdTime desc");
+        const newestSorted = sortNewestFirst(files);
+        const newTopId = newestSorted[0]?.id || null;
+
+        // Jika background sync dan tidak ada perubahan jumlah/foto paling atas, lewati render ulang
+        if (silent && files.length === state.allFiles.length && newTopId === state.lastTopFileId) {
+          return;
+        }
+
+        const hasNewArrival = silent && state.lastTopFileId && newTopId && newTopId !== state.lastTopFileId;
+
+        state.allFiles = files;
+        state.newestFiles = newestSorted;
+        state.lastTopFileId = newTopId;
+
+        // Update Bagian 1 (Spotlight Foto Terakhir)
+        renderSpotlight(newestSorted[0] || null);
+        // Update Bagian 2 (Gallery List Photo)
+        applyFilterAndSort();
+
+        if (hasNewArrival) {
+          showToast(`✦ Foto baru masuk: ${newestSorted[0].name}`);
+        }
+      } catch (err) {
+        if (!silent) {
+          el.photoGrid.innerHTML = "";
+          el.galleryStats.textContent = "Gagal memuat";
+          showError(`Gagal memuat foto dari Google Drive: ${err.message}`);
+        }
+      }
+    }
+
+    async function initGallery() {
+      applyBranding();
+
+      if (!CONFIG.API_KEY) {
+        showError("API Key Google Drive belum diisi pada CONFIG.API_KEY.");
+        return;
+      }
+
+      try {
+        const [folderName, subfolders] = await Promise.all([
+          fetchFolderName(state.rootFolderId),
+          fetchAllDriveItems(state.rootFolderId, "mimeType = 'application/vnd.google-apps.folder'", "name")
+        ]);
+
+        const title = CONFIG.EVENT_TITLE || folderName || "Wedding Gallery";
+        el.eventTitle.textContent = title;
+        document.title = `${title} — ${CONFIG.STUDIO_NAME}`;
+
+        state.albums = [
+          { id: state.rootFolderId, name: "Semua Foto" },
+          ...subfolders.map((f) => ({ id: f.id, name: f.name }))
+        ];
+        renderAlbums();
+
+        await loadFolderImages(state.currentFolderId, false);
+        restartAutoSync();
+      } catch (err) {
+        showError(`Tidak dapat terhubung ke folder Google Drive (${state.rootFolderId}): ${err.message}`);
+      }
+    }
+
+    function restartAutoSync() {
+      if (state.syncTimer) {
+        clearInterval(state.syncTimer);
+        state.syncTimer = null;
+      }
+      if (state.autoSync) {
+        state.syncTimer = setInterval(() => {
+          loadFolderImages(state.currentFolderId, true);
+        }, CONFIG.AUTO_SYNC_MS);
+      }
+    }
+
+    // Lightbox
+    function openLightbox(list, index) {
+      if (!list.length || index < 0 || index >= list.length) return;
+      state.activeLightboxList = list;
       state.activeIndex = index;
-      const file = state.filteredFiles[index];
+      const file = list[index];
 
       el.lbTitle.textContent = file.name || "Foto";
       const info = [
@@ -1146,7 +1438,7 @@
         formatDimensions(file.imageMediaMetadata),
         formatBytes(file.size)
       ].filter(Boolean).join(" • ");
-      el.lbSub.textContent = `${index + 1} / ${state.filteredFiles.length}${info ? ` • ${info}` : ""}`;
+      el.lbSub.textContent = `${index + 1} / ${list.length}${info ? ` • ${info}` : ""}`;
 
       el.lbImage.dataset.fb = "";
       el.lbImage.src = getThumbUrl(file.id, CONFIG.LIGHTBOX_WIDTH);
@@ -1159,7 +1451,7 @@
       };
 
       el.lbDownload.href = getDownloadUrl(file.id);
-      el.lbDownload.setAttribute("download", file.name || "wedding-photo.jpg");
+      el.lbDownload.setAttribute("download", file.name || "photo.jpg");
 
       el.lightbox.classList.add("open");
       document.body.style.overflow = "hidden";
@@ -1171,37 +1463,65 @@
     }
 
     function stepLightbox(delta) {
-      if (!state.filteredFiles.length) return;
-      const next = (state.activeIndex + delta + state.filteredFiles.length) % state.filteredFiles.length;
-      openLightbox(next);
+      const list = state.activeLightboxList;
+      if (!list.length) return;
+      const next = (state.activeIndex + delta + list.length) % list.length;
+      openLightbox(list, next);
     }
 
-    // Touch swipe di mobile Lightbox
-    let touchStartX = 0;
-    el.lbStage.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].clientX;
-    }, { passive: true });
-    el.lbStage.addEventListener("touchend", (e) => {
-      const diff = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(diff) > 45) {
-        stepLightbox(diff > 0 ? -1 : 1);
-      }
-    }, { passive: true });
-
-    // Event listeners
+    // Event Listeners
     el.search.addEventListener("input", applyFilterAndSort);
     el.sort.addEventListener("change", applyFilterAndSort);
-    el.refreshBtn.addEventListener("click", () => loadFolderImages(state.currentFolderId));
+    el.refreshBtn.addEventListener("click", () => loadFolderImages(state.currentFolderId, false));
+
+    el.autoSyncBtn.addEventListener("click", () => {
+      state.autoSync = !state.autoSync;
+      el.autoSyncBtn.classList.toggle("active", state.autoSync);
+      el.autoSyncLabel.textContent = state.autoSync ? "Auto-Sync Aktif" : "Auto-Sync Nonaktif";
+      restartAutoSync();
+    });
+
+    el.viewGridBtn.addEventListener("click", () => {
+      state.viewMode = "grid";
+      el.viewGridBtn.classList.add("active");
+      el.viewListBtn.classList.remove("active");
+      renderGalleryList();
+    });
+
+    el.viewListBtn.addEventListener("click", () => {
+      state.viewMode = "list";
+      el.viewListBtn.classList.add("active");
+      el.viewGridBtn.classList.remove("active");
+      renderGalleryList();
+    });
+
+    const openFeaturedInLightbox = () => {
+      if (!state.newestFiles.length) return;
+      const idx = state.newestFiles.findIndex((f) => f.id === state.featuredId);
+      openLightbox(state.newestFiles, idx >= 0 ? idx : 0);
+    };
+
+    el.spotlightFrame.addEventListener("click", openFeaturedInLightbox);
+    el.spotlightZoom.addEventListener("click", openFeaturedInLightbox);
 
     el.lbClose.addEventListener("click", closeLightbox);
     el.lbPrev.addEventListener("click", () => stepLightbox(-1));
     el.lbNext.addEventListener("click", () => stepLightbox(1));
 
     el.lightbox.addEventListener("click", (e) => {
-      if (e.target === el.lightbox || e.target === el.lbStage) {
+      if (e.target === el.lightbox || e.target.classList.contains("lb-stage")) {
         closeLightbox();
       }
     });
+
+    let touchStartX = 0;
+    el.lbStage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    el.lbStage.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 45) stepLightbox(diff > 0 ? -1 : 1);
+    }, { passive: true });
 
     document.addEventListener("keydown", (e) => {
       if (!el.lightbox.classList.contains("open")) return;
@@ -1211,19 +1531,7 @@
     });
 
     // Init
-    applyBranding();
-    loadGallery();
-
-/*
-https://console.cloud.google.com/apis/library/drive.googleapis.com
-
-https://console.cloud.google.com/apis/credentials?sadfasdfsadfasdf
-
-enable
-create credential
-tambah url
-*/
-
+    initGallery();
   </script>
 </body>
 </html>
